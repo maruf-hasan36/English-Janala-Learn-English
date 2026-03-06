@@ -124,7 +124,7 @@ const displayLession = (lessions) => {
   getlessions.innerHTML = "";
   for (lession of lessions) {
     const btnDiv = document.createElement("div");
-    btnDiv.innerHTML = `<button id="lesson-btn-${lession.level_no}" onclick="loadLevelWord(${lession.level_no})" class="btn btn-outline btn-primary lesson-btn" href=""
+    btnDiv.innerHTML = `<button id="lesson-btn-${lession.level_no}" onclick="loadLevelWord(${lession.level_no})" class="btn btn-outline btn-primary lesson-btn"
                 ><span><i class="fa-brands fa-leanpub"></i></span>Lesson-${lession.level_no}</button
               >`;
     getlessions.append(btnDiv);
