@@ -30,9 +30,20 @@ const removeActive = () => {
   lessonButtons.forEach((btn) => btn.classList.remove("active"));
 };
 const loadLevelWord = (id) => {
+  setTimeout(() => {
+    fetch(url2)
+      .then((res) => res.json())
+      .then((data) => {
+        removeActive();
+        const clickBtn = document.getElementById(`lesson-btn-${id}`);
+        clickBtn.classList.add("active");
+        displayWords(data.data);
+      });
+  }, 400);
+
   manageSpinner(true);
   const url2 = `https://openapi.programming-hero.com/api/level/${id}`;
-  console.log(url2);
+  // console.log(url2);
   fetch(url2)
     .then((res) => res.json())
     .then((data) => {
@@ -121,8 +132,9 @@ const displayWords = (words) => {
 };
 const displayLession = (lessions) => {
   const getlessions = document.getElementById("level-container");
+
   getlessions.innerHTML = "";
-  for (lession of lessions) {
+  for (const lession of lessions) {
     const btnDiv = document.createElement("div");
     btnDiv.innerHTML = `<button id="lesson-btn-${lession.level_no}" onclick="loadLevelWord(${lession.level_no})" class="btn btn-outline btn-primary lesson-btn"
                 ><span><i class="fa-brands fa-leanpub"></i></span>Lesson-${lession.level_no}</button
