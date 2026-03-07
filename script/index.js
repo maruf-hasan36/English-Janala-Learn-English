@@ -39,7 +39,7 @@ const loadLevelWord = (id) => {
         clickBtn.classList.add("active");
         displayWords(data.data);
       });
-  }, 400);
+  }, 900);
 
   manageSpinner(true);
   const url2 = `https://openapi.programming-hero.com/api/level/${id}`;
